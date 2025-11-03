@@ -1,0 +1,214 @@
+body {
+  background: linear-gradient(135deg, #74ebd5, #acb6e5);
+  background-size: 400% 400%;
+  animation: bgFlow 15s ease infinite;
+  min-height: 100vh;
+  color: #333;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+
+@keyframes bgFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+.navbar {
+  background: linear-gradient(90deg, rgba(255,255,255,0.85), rgba(255,255,255,0.75)) !important;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+  border-radius: 0 0 1.5rem 1.5rem;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  animation: fadeInDown 1s ease;
+  transition: all 0.4s ease;
+}
+
+
+.navbar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+
+.navbar a, .navbar-brand {
+  color: #333 !important;
+  font-weight: 600;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: #7c3aed;
+  transition: 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #7c3aed !important;
+}
+
+.navbar a:hover::after {
+  width: 100%;
+}
+
+
+.card {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 1.5rem;
+  color: #fff;
+  backdrop-filter: blur(12px);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.card-header {
+  border-radius: 1.5rem 1.5rem 0 0 !important;
+}
+
+
+.weather-value {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #fff;
+  animation: fadeIn 1s ease-in;
+}
+
+
+.cloud {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: floatClouds 25s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.cloud.small {
+  width: 100px;
+  height: 60px;
+  top: 10%;
+  left: -150px;
+  animation-delay: 2s;
+}
+
+.cloud.small::before {
+  width: 60px;
+  height: 60px;
+  top: -20px;
+  left: 25px;
+}
+
+.cloud.small::after {
+  width: 80px;
+  height: 80px;
+  top: -30px;
+  left: 55px;
+}
+
+.cloud.large {
+  width: 200px;
+  height: 100px;
+  top: 40%;
+  left: -300px;
+  animation-delay: 0s;
+}
+
+.cloud.large::before {
+  width: 120px;
+  height: 120px;
+  top: -30px;
+  left: 40px;
+}
+
+.cloud.large::after {
+  width: 140px;
+  height: 140px;
+  top: -40px;
+  left: 90px;
+}
+
+
+@keyframes floatClouds {
+  from {
+    left: -300px;
+  }
+  to {
+    left: 110%;
+  }
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+table {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  color: #fff;
+  overflow: hidden;
+}
+
+thead {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: background 0.3s ease;
+}
+
+
+h2, h3 {
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 1.2s ease;
+}
